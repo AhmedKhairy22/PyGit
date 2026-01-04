@@ -14,3 +14,7 @@ def ensure_git_repo():
             "Error: Not a pygit repository . un 'python mygit.py init' first"
             )
     return True
+
+def read_file(path):
+    with open(path, "rb") as f:
+        return f.read()
