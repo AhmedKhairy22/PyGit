@@ -18,3 +18,13 @@ def ensure_git_repo():
 def read_file(path):
     with open(path, "rb") as f:
         return f.read()
+    
+def write_object(obj_hash, data):
+    """to write the objects in thier proper dirctories"""
+    obj_dir = os.path.join(".pygit", "objects", obj_hash[:2])
+    obj_file = os.path.join(obj_dir, obj_hash[2:])
+
+    os.makedirs(obj_dir, exist_ok=True)
+
+    with open(obj_file, "wb") as f:
+        f.write(data)
