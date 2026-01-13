@@ -28,3 +28,10 @@ def write_object(obj_hash, data):
 
     with open(obj_file, "wb") as f:
         f.write(data)
+
+def read_object(hash_obj):
+    """read the objects from thier dirctories"""
+    obj_path = os.path.join(".pygit", "objects", hash_obj[:2], hash_obj[2:])
+
+    with open(obj_path, "rb") as f :
+        return f.read()
